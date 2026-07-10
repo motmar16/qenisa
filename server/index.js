@@ -12,6 +12,7 @@ import { getAllPhotos, createPhoto, updatePhoto, deletePhoto, uploadsPath } from
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 3001;
+const HOST = process.env.HOST || '0.0.0.0';
 
 if (!existsSync(uploadsPath)) {
   mkdirSync(uploadsPath, { recursive: true });
@@ -147,6 +148,10 @@ app.delete('/api/photos/:id', (req, res) => {
   res.json({ success: true });
 });
 
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', time: new Date().toISOString() });
+});
+
 const distPath = join(__dirname, '..', 'dist');
 app.use(express.static(distPath));
 
@@ -159,6 +164,6 @@ app.get('*', (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`Server running on http://${HOST}:${PORT}`);
 });
