@@ -2,6 +2,8 @@ import { useState, useEffect, useCallback } from 'react';
 import TravelMap from '../components/TravelMap';
 import AddPlaceModal from '../components/AddPlaceModal';
 import PlaceList from '../components/PlaceList';
+import { fetchPlaces, createPlace, updatePlace, deletePlace } from '../lib/places';
+import { isSupabaseConfigured } from '../lib/supabase';
 import './MapPage.css';
 
 export default function MapPage({ author }) {
@@ -11,22 +13,28 @@ export default function MapPage({ author }) {
   const [editingPlace, setEditingPlace] = useState(null);
   const [clickedCoords, setClickedCoords] = useState(null);
   const [selectedPlaceId, setSelectedPlaceId] = useState(null);
+  const [error, setError] = useState('');
 
-  const fetchPlaces = useCallback(async () => {
+  const loadPlaces = useCallback(async () => {
+    if (!isSupabaseConfigured) {
+      setLoading(false);
+      return;
+    }
     try {
-      const res = await fetch('/api/places');
-      const data = await res.json();
+      setError('');
+      const data = await fetchPlaces();
       setPlaces(data);
     } catch (err) {
       console.error('Eroare la încărcarea locurilor:', err);
+      setError('Nu am putut încărca locurile. Verifică configurarea Supabase.');
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchPlaces();
-  }, [fetchPlaces]);
+    loadPlaces();
+  }, [loadPlaces]);
 
   const openAddModal = (coords = null) => {
     setEditingPlace(null);
@@ -35,28 +43,32 @@ export default function MapPage({ author }) {
   };
 
   const handleSubmit = async (placeData) => {
-    const method = editingPlace ? 'PUT' : 'POST';
-    const url = editingPlace ? `/api/places/${editingPlace.id}` : '/api/places';
-
-    const res = await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...placeData, author }),
-    });
-
-    if (res.ok) {
-      await fetchPlaces();
+    try {
+      if (editingPlace) {
+        await updatePlace(editingPlace.id, { ...placeData, author });
+      } else {
+        await createPlace({ ...placeData, author });
+      }
+      await loadPlaces();
       setShowModal(false);
       setEditingPlace(null);
       setClickedCoords(null);
+    } catch (err) {
+      console.error('Eroare la salvare:', err);
+      alert('Nu am putut salva locul.');
     }
   };
 
   const handleDelete = async (id) => {
     if (!confirm('Sigur vrei să ștergi acest loc?')) return;
-    await fetch(`/api/places/${id}`, { method: 'DELETE' });
-    await fetchPlaces();
-    if (selectedPlaceId === id) setSelectedPlaceId(null);
+    try {
+      await deletePlace(id);
+      await loadPlaces();
+      if (selectedPlaceId === id) setSelectedPlaceId(null);
+    } catch (err) {
+      console.error('Eroare la ștergere:', err);
+      alert('Nu am putut șterge locul.');
+    }
   };
 
   const handleEdit = (place) => {
@@ -76,6 +88,8 @@ export default function MapPage({ author }) {
           <span>+</span> Adaugă un loc
         </button>
       </div>
+
+      {error && <p className="config-error">{error}</p>}
 
       <div className="map-page__content">
         <div className="map-page__map">

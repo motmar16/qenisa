@@ -18,7 +18,7 @@ export default function PhotoLightbox({ photo, onClose, onDelete }) {
         <button className="lightbox__close" onClick={onClose} aria-label="Închide">
           ×
         </button>
-        <img src={`/uploads/${photo.filename}`} alt={photo.caption || 'Fotografie'} />
+        <img src={photo.url} alt={photo.caption || 'Fotografie'} />
         <div className="lightbox__info">
           {photo.caption && <p className="lightbox__caption">{photo.caption}</p>}
           <div className="lightbox__meta">

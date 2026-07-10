@@ -1,8 +1,7 @@
 node_modules/
 dist/
-server/events.json
-server/places.json
-server/photos.json
+.env
+server/*.json
 uploads/*
 !uploads/.gitkeep
 .DS_Store

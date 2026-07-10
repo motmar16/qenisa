@@ -1,51 +1,48 @@
 # 💕 qenisa — Povestea noastră
 
-Un website cadou cu timeline interactiv și hartă de călătorii.
+Un website cadou cu timeline, hartă de călătorii și album foto — powered by **Supabase**.
 
 ## Funcționalități
 
-- **Header animat** — video personalizat qenisa
-- **Timeline vizual** — evenimente importante și aniversări
-- **Hartă interactivă** — locurile în care ați călătorit împreună
-- **Adăugare pentru amândoi** — Marius și Deni pot adăuga evenimente și locuri
-- **Căutare locuri** — găsește orașe pe hartă automat
+- **Animație header** — denisa devine qenisa
+- **Timeline** — evenimente și aniversări
+- **Hartă interactivă** — locuri vizitate
+- **Album foto** — upload persistent în cloud (1 GB gratuit)
+- **Pentru amândoi** — Marius și Deni pot adăuga conținut
 
 ## Pornire rapidă
 
 ```bash
 npm install
+cp .env.example .env   # completează cheile Supabase
 npm run dev
 ```
 
 Deschide **http://localhost:5173**
 
+Ghid complet setup: **`DEPLOY-SUPABASE.md`**
+
+## Setup Supabase (prima dată)
+
+1. Creează proiect pe [supabase.com](https://supabase.com) (fără card)
+2. Rulează `supabase/schema.sql` în SQL Editor
+3. Copiază URL + anon key în `.env`
+
 ## Pagini
 
-- **/** — Timeline cu evenimente și aniversări
-- **/harta** — Harta cu locurile vizitate
-- **/album** — Album foto cu upload
+- **/** — Timeline
+- **/harta** — Harta
+- **/album** — Album foto
 
-## Animație header
+## Deploy (gratuit, fără card)
 
-Animația din colțul stânga-sus arată cum litera **d** din „denisa" cade și devine **q** → „qenisa". Rulează în buclă, fără background.
+- **Supabase** — date + poze (1 GB)
+- **Netlify / Cloudflare Pages / Vercel** — site static + domeniu gratuit
 
-## Personalizare
-
-### Evenimente inițiale
-Editează `server/db.js` → array-ul `seedEvents`
-
-### Locuri inițiale
-Editează `server/places.js` → array-ul `seedPlaces`
-
-## Build pentru producție
-
-```bash
-npm run build
-npm start
-```
+Vezi `DEPLOY-SUPABASE.md` pentru pașii completi.
 
 ## Tehnologii
 
 - React + Vite + React Router
-- Express + JSON storage
+- Supabase (PostgreSQL + Storage)
 - Leaflet + OpenStreetMap

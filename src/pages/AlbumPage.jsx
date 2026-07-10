@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import PhotoLightbox from '../components/PhotoLightbox';
+import { fetchPhotos, uploadPhoto, deletePhoto } from '../lib/photos';
+import { isSupabaseConfigured } from '../lib/supabase';
 import './AlbumPage.css';
 
 const AUTHOR_LABELS = { marius: 'Marius', deni: 'Deni' };
@@ -20,53 +22,59 @@ export default function AlbumPage({ author }) {
   const [caption, setCaption] = useState('');
   const [photoDate, setPhotoDate] = useState('');
   const [lightboxPhoto, setLightboxPhoto] = useState(null);
+  const [error, setError] = useState('');
   const fileRef = useRef(null);
 
-  const fetchPhotos = useCallback(async () => {
+  const loadPhotos = useCallback(async () => {
+    if (!isSupabaseConfigured) {
+      setLoading(false);
+      return;
+    }
     try {
-      const res = await fetch('/api/photos');
-      const data = await res.json();
+      setError('');
+      const data = await fetchPhotos();
       setPhotos(data);
     } catch (err) {
       console.error('Eroare la încărcarea fotografiilor:', err);
+      setError('Nu am putut încărca albumul. Verifică configurarea Supabase.');
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchPhotos();
-  }, [fetchPhotos]);
+    loadPhotos();
+  }, [loadPhotos]);
 
   const handleUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     setUploading(true);
-    const formData = new FormData();
-    formData.append('photo', file);
-    formData.append('caption', caption);
-    formData.append('photo_date', photoDate);
-    formData.append('author', author);
-
     try {
-      const res = await fetch('/api/photos', { method: 'POST', body: formData });
-      if (res.ok) {
-        setCaption('');
-        setPhotoDate('');
-        if (fileRef.current) fileRef.current.value = '';
-        await fetchPhotos();
-      }
+      await uploadPhoto(file, { caption, photo_date: photoDate, author });
+      setCaption('');
+      setPhotoDate('');
+      if (fileRef.current) fileRef.current.value = '';
+      await loadPhotos();
+    } catch (err) {
+      console.error('Eroare la upload:', err);
+      alert('Nu am putut încărca fotografia.');
     } finally {
       setUploading(false);
     }
   };
 
-  const handleDelete = async (id) => {
+  const handleDelete = async (photo) => {
     if (!confirm('Sigur vrei să ștergi această fotografie?')) return;
-    await fetch(`/api/photos/${id}`, { method: 'DELETE' });
-    setLightboxPhoto(null);
-    await fetchPhotos();
+    try {
+      await deletePhoto(photo);
+      setLightboxPhoto(null);
+      await loadPhotos();
+    } catch (err) {
+      console.error('Eroare la ștergere:', err);
+      alert('Nu am putut șterge fotografia.');
+    }
   };
 
   return (
@@ -106,6 +114,8 @@ export default function AlbumPage({ author }) {
         </label>
       </div>
 
+      {error && <p className="config-error">{error}</p>}
+
       {loading ? (
         <div className="loading">
           <div className="loading-heart">📸</div>
@@ -126,7 +136,7 @@ export default function AlbumPage({ author }) {
               onClick={() => setLightboxPhoto(photo)}
             >
               <img
-                src={`/uploads/${photo.filename}`}
+                src={photo.url}
                 alt={photo.caption || 'Fotografie'}
                 loading="lazy"
               />
@@ -140,7 +150,7 @@ export default function AlbumPage({ author }) {
               {author === photo.author && (
                 <button
                   className="album-card__delete"
-                  onClick={(e) => { e.stopPropagation(); handleDelete(photo.id); }}
+                  onClick={(e) => { e.stopPropagation(); handleDelete(photo); }}
                   title="Șterge"
                 >
                   🗑️
@@ -155,7 +165,7 @@ export default function AlbumPage({ author }) {
         <PhotoLightbox
           photo={lightboxPhoto}
           onClose={() => setLightboxPhoto(null)}
-          onDelete={author === lightboxPhoto.author ? () => handleDelete(lightboxPhoto.id) : null}
+          onDelete={author === lightboxPhoto.author ? () => handleDelete(lightboxPhoto) : null}
         />
       )}
     </div>

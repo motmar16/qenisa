@@ -1,0 +1,24 @@
+.supabase-banner {
+  position: relative;
+  z-index: 20;
+  background: #fff3cd;
+  color: #856404;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #ffc107;
+}
+
+.supabase-banner code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.config-error {
+  text-align: center;
+  color: var(--rose-600);
+  padding: 0 1.5rem 1rem;
+  font-size: 0.9rem;
+}
