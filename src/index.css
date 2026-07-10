@@ -26,13 +26,26 @@
 
 html {
   scroll-behavior: smooth;
+  height: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
 }
 
 body {
   font-family: 'DM Sans', sans-serif;
   background: var(--cream);
   color: var(--text);
-  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
   overflow-x: hidden;
 }
 

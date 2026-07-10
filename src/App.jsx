@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import PasswordGate, { isSiteAuthenticated } from './components/PasswordGate';
 import AuthorSelector from './components/AuthorSelector';
 import Layout from './components/Layout';
 import TimelinePage from './pages/TimelinePage';
@@ -8,6 +9,7 @@ import AlbumPage from './pages/AlbumPage';
 import './App.css';
 
 function App() {
+  const [authenticated, setAuthenticated] = useState(() => isSiteAuthenticated());
   const [author, setAuthor] = useState(() => {
     return localStorage.getItem('timeline-author') || '';
   });
@@ -17,6 +19,10 @@ function App() {
       localStorage.setItem('timeline-author', author);
     }
   }, [author]);
+
+  if (!authenticated) {
+    return <PasswordGate onSuccess={() => setAuthenticated(true)} />;
+  }
 
   if (!author) {
     return <AuthorSelector onSelect={setAuthor} />;
