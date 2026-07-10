@@ -1,0 +1,153 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(61, 44, 46, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1.5rem;
+  animation: fadeInUp 0.3s ease;
+}
+
+.modal {
+  background: white;
+  border-radius: 24px;
+  padding: 2.5rem 2rem 2rem;
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px var(--shadow-lg);
+}
+
+.modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--rose-50);
+  color: var(--rose-500);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.modal__close:hover {
+  background: var(--rose-100);
+}
+
+.modal__title {
+  font-size: 1.5rem;
+  color: var(--rose-700);
+  margin-bottom: 1.5rem;
+  padding-right: 2rem;
+}
+
+.modal__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-light);
+  margin-bottom: 0.4rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--rose-100);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: var(--text);
+  transition: border-color 0.2s;
+  background: var(--cream);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--rose-400);
+}
+
+.form-type-toggle {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.form-type-toggle button {
+  flex: 1;
+  padding: 0.7rem;
+  border: 2px solid var(--rose-100);
+  border-radius: 12px;
+  background: var(--cream);
+  font-size: 0.9rem;
+  color: var(--text-light);
+  transition: all 0.2s;
+}
+
+.form-type-toggle button.active {
+  border-color: var(--rose-400);
+  background: var(--rose-50);
+  color: var(--rose-700);
+  font-weight: 500;
+}
+
+.form-emoji-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.form-emoji-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--cream);
+  border: 2px solid transparent;
+  font-size: 1.2rem;
+  transition: all 0.2s;
+}
+
+.form-emoji-btn:hover {
+  background: var(--rose-50);
+}
+
+.form-emoji-btn.active {
+  border-color: var(--rose-400);
+  background: var(--rose-50);
+  transform: scale(1.1);
+}
+
+.modal__submit {
+  width: 100%;
+  padding: 0.9rem;
+  background: linear-gradient(135deg, var(--rose-500), var(--rose-600));
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 50px;
+  margin-top: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.modal__submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px var(--shadow-lg);
+}
+
+.modal__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,123 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+}
+
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0.15;
+  animation: float 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 1.2s);
+}
+
+.floating-heart:nth-child(1) { top: 10%; left: 5%; }
+.floating-heart:nth-child(2) { top: 25%; right: 8%; font-size: 2rem; }
+.floating-heart:nth-child(3) { top: 55%; left: 3%; font-size: 1.2rem; }
+.floating-heart:nth-child(4) { top: 70%; right: 5%; }
+.floating-heart:nth-child(5) { top: 40%; left: 50%; font-size: 1.8rem; }
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+.page-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.page-intro {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+  padding: 0 1.5rem;
+}
+
+.page-intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  color: var(--rose-700);
+  margin-bottom: 0.35rem;
+}
+
+.page-intro p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.page-actions__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  background: linear-gradient(135deg, var(--rose-500), var(--rose-600));
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px var(--shadow-lg);
+  transition: all 0.3s ease;
+}
+
+.page-actions__btn span {
+  font-size: 1.3rem;
+  font-weight: 300;
+}
+
+.page-actions__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px var(--shadow-lg);
+}
+
+.loading {
+  text-align: center;
+  padding: 4rem 0;
+  color: var(--text-light);
+}
+
+.loading-heart {
+  font-size: 3rem;
+  animation: pulse 1.5s ease-in-out infinite;
+  margin-bottom: 1rem;
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-light);
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
+}
+
+.switch-author {
+  display: block;
+  margin: 0.75rem auto 0;
+  background: none;
+  color: var(--rose-400);
+  font-size: 0.85rem;
+  text-decoration: underline;
+  padding: 0.25rem;
+}
+
+.switch-author:hover {
+  color: var(--rose-600);
+}

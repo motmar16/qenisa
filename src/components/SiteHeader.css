@@ -1,0 +1,45 @@
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: rgba(253, 248, 245, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rose-100);
+}
+
+.site-header__greeting {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.site-header .navbar {
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+
+  .site-header .navbar {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .site-header__greeting {
+    font-size: 0.8rem;
+  }
+}

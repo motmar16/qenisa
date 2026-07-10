@@ -1,0 +1,38 @@
+.navbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar__inner {
+  display: flex;
+  gap: 0.5rem;
+  background: white;
+  padding: 0.4rem;
+  border-radius: 50px;
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+.navbar__link {
+  padding: 0.65rem 1.5rem;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.navbar__link:hover {
+  color: var(--rose-600);
+  background: var(--rose-50);
+}
+
+.navbar__link.active {
+  background: linear-gradient(135deg, var(--rose-500), var(--rose-600));
+  color: white;
+  box-shadow: 0 2px 12px var(--shadow);
+}
