@@ -57,3 +57,29 @@
   font-size: 0.75rem;
   color: var(--rose-400);
 }
+
+.map-popup__actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rose-100);
+}
+
+.map-popup__actions button {
+  flex: 1;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  background: var(--rose-50);
+  color: var(--rose-700);
+  transition: background 0.2s;
+}
+
+.map-popup__actions button:hover {
+  background: var(--rose-100);
+}
+
+.map-popup__delete {
+  color: #b54545 !important;
+}

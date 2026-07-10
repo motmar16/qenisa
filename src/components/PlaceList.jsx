@@ -11,7 +11,7 @@ function formatDate(dateStr) {
   });
 }
 
-export default function PlaceList({ places, currentAuthor, selectedPlaceId, onSelect, onEdit, onDelete }) {
+export default function PlaceList({ places, selectedPlaceId, onSelect, onEdit, onDelete }) {
   if (places.length === 0) {
     return (
       <div className="place-list place-list--empty">
@@ -28,32 +28,27 @@ export default function PlaceList({ places, currentAuthor, selectedPlaceId, onSe
         {places.length} {places.length === 1 ? 'loc' : 'locuri'}
       </h3>
       <ul>
-        {places.map((place) => {
-          const canEdit = currentAuthor === place.author;
-          return (
-            <li
-              key={place.id}
-              className={`place-list__item ${selectedPlaceId === place.id ? 'selected' : ''}`}
-              onClick={() => onSelect(place.id)}
-            >
-              <span className="place-list__emoji">{place.emoji}</span>
-              <div className="place-list__info">
-                <strong>{place.name}</strong>
-                {place.description && <p>{place.description}</p>}
-                <div className="place-list__meta">
-                  {place.visit_date && <time>{formatDate(place.visit_date)}</time>}
-                  <span>de {AUTHOR_LABELS[place.author] || place.author}</span>
-                </div>
+        {places.map((place) => (
+          <li
+            key={place.id}
+            className={`place-list__item ${selectedPlaceId === place.id ? 'selected' : ''}`}
+            onClick={() => onSelect(place.id)}
+          >
+            <span className="place-list__emoji">{place.emoji}</span>
+            <div className="place-list__info">
+              <strong>{place.name}</strong>
+              {place.description && <p>{place.description}</p>}
+              <div className="place-list__meta">
+                {place.visit_date && <time>{formatDate(place.visit_date)}</time>}
+                <span>de {AUTHOR_LABELS[place.author] || place.author}</span>
               </div>
-              {canEdit && (
-                <div className="place-list__actions" onClick={(e) => e.stopPropagation()}>
-                  <button onClick={() => onEdit(place)} title="Editează">✏️</button>
-                  <button onClick={() => onDelete(place.id)} title="Șterge">🗑️</button>
-                </div>
-              )}
-            </li>
-          );
-        })}
+            </div>
+            <div className="place-list__actions" onClick={(e) => e.stopPropagation()}>
+              <button onClick={() => onEdit(place)} title="Editează">✏️</button>
+              <button onClick={() => onDelete(place.id)} title="Șterge">🗑️</button>
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   );

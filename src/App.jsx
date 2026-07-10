@@ -10,18 +10,33 @@ import './App.css';
 
 function App() {
   const [authenticated, setAuthenticated] = useState(() => isSiteAuthenticated());
-  const [author, setAuthor] = useState(() => {
-    return localStorage.getItem('timeline-author') || '';
-  });
+  const [author, setAuthor] = useState(() => sessionStorage.getItem('timeline-author') || '');
+
+  useEffect(() => {
+    localStorage.removeItem('timeline-author');
+  }, []);
 
   useEffect(() => {
     if (author) {
-      localStorage.setItem('timeline-author', author);
+      sessionStorage.setItem('timeline-author', author);
+    } else {
+      sessionStorage.removeItem('timeline-author');
     }
   }, [author]);
 
+  const handlePasswordSuccess = () => {
+    sessionStorage.removeItem('timeline-author');
+    setAuthor('');
+    setAuthenticated(true);
+  };
+
+  const handleSwitchAuthor = () => {
+    sessionStorage.removeItem('timeline-author');
+    setAuthor('');
+  };
+
   if (!authenticated) {
-    return <PasswordGate onSuccess={() => setAuthenticated(true)} />;
+    return <PasswordGate onSuccess={handlePasswordSuccess} />;
   }
 
   if (!author) {
@@ -40,7 +55,7 @@ function App() {
         </div>
 
         <Routes>
-          <Route element={<Layout author={author} onSwitchAuthor={() => setAuthor('')} />}>
+          <Route element={<Layout author={author} onSwitchAuthor={handleSwitchAuthor} />}>
             <Route index element={<TimelinePage author={author} />} />
             <Route path="harta" element={<MapPage author={author} />} />
             <Route path="album" element={<AlbumPage author={author} />} />

@@ -44,7 +44,7 @@ export default function TimelinePage({ author }) {
       setEditingEvent(null);
     } catch (err) {
       console.error('Eroare la salvare:', err);
-      alert('Nu am putut salva evenimentul.');
+      alert(err.message || 'Nu am putut salva evenimentul.');
     }
   };
 

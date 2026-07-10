@@ -12,6 +12,33 @@ function withPhoto(event) {
   return { ...event, photo_url: getPhotoUrl(event.photo_path) };
 }
 
+function eventPayload(fields, photo_path, includePhoto) {
+  const payload = {
+    title: fields.title,
+    description: fields.description || '',
+    event_date: fields.event_date,
+    type: fields.type || 'event',
+    author: fields.author,
+    emoji: fields.emoji || '💕',
+  };
+
+  if (includePhoto) {
+    payload.photo_path = photo_path;
+  }
+
+  return payload;
+}
+
+function formatEventError(error, hasPhoto) {
+  if (error.message?.includes('photo_path')) {
+    if (hasPhoto) {
+      return 'Pozele la evenimente necesită o actualizare în Supabase. Rulează migration-event-photos.sql din folderul supabase.';
+    }
+    return 'Eroare la salvare. Contactează administratorul site-ului.';
+  }
+  return error.message || 'Nu am putut salva evenimentul.';
+}
+
 async function uploadEventPhoto(file) {
   const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
   const path = `events/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
@@ -49,25 +76,24 @@ export async function createEvent(event) {
 
   const { data, error } = await supabase
     .from('events')
-    .insert({
-      title: fields.title,
-      description: fields.description || '',
-      event_date: fields.event_date,
-      type: fields.type || 'event',
-      author: fields.author,
-      emoji: fields.emoji || '💕',
-      photo_path,
-    })
+    .insert(eventPayload(fields, photo_path, Boolean(photo_path)))
     .select()
     .single();
 
-  if (error) throw error;
+  if (error) {
+    if (photo_path) await removeStoragePhoto(photo_path);
+    const err = new Error(formatEventError(error, Boolean(photoFile)));
+    err.cause = error;
+    throw err;
+  }
+
   return withPhoto(data);
 }
 
 export async function updateEvent(id, event, existingPhotoPath = null) {
   const { photoFile, removePhoto, ...fields } = event;
   let photo_path = existingPhotoPath;
+  const photoChanged = Boolean(photoFile || removePhoto);
 
   if (removePhoto && existingPhotoPath) {
     await removeStoragePhoto(existingPhotoPath);
@@ -83,20 +109,18 @@ export async function updateEvent(id, event, existingPhotoPath = null) {
 
   const { data, error } = await supabase
     .from('events')
-    .update({
-      title: fields.title,
-      description: fields.description || '',
-      event_date: fields.event_date,
-      type: fields.type || 'event',
-      author: fields.author,
-      emoji: fields.emoji || '💕',
-      photo_path,
-    })
+    .update(eventPayload(fields, photo_path, photoChanged))
     .eq('id', id)
     .select()
     .single();
 
-  if (error) throw error;
+  if (error) {
+    if (photoFile && photo_path) await removeStoragePhoto(photo_path);
+    const err = new Error(formatEventError(error, Boolean(photoFile)));
+    err.cause = error;
+    throw err;
+  }
+
   return withPhoto(data);
 }
 

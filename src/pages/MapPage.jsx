@@ -104,6 +104,8 @@ export default function MapPage({ author }) {
               selectedPlaceId={selectedPlaceId}
               onMapClick={(coords) => openAddModal(coords)}
               onMarkerClick={setSelectedPlaceId}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
             />
           )}
         </div>
@@ -111,7 +113,6 @@ export default function MapPage({ author }) {
         <aside className="map-page__sidebar">
           <PlaceList
             places={places}
-            currentAuthor={author}
             selectedPlaceId={selectedPlaceId}
             onSelect={setSelectedPlaceId}
             onEdit={handleEdit}

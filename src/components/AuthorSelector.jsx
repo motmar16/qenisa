@@ -10,8 +10,8 @@ export default function AuthorSelector({ onSelect }) {
     <div className="author-selector">
       <div className="author-selector__card">
         <div className="author-selector__hearts">💕</div>
-        <h1>Bine ai venit pe qenisa</h1>
-        <p>Alege cine ești pentru a adăuga evenimente și locuri</p>
+        <h1>Cine ești?</h1>
+        <p>Alege utilizatorul pentru această sesiune</p>
         <div className="author-selector__buttons">
           {AUTHORS.map((a) => (
             <button

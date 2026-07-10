@@ -23,6 +23,15 @@ export default function EventCard({
 }) {
   const canEdit = currentAuthor === event.author;
 
+  const renderActions = () => (
+    <div className="event-card__actions">
+      {canEdit && (
+        <button onClick={() => onEdit(event)} title="Editează">✏️</button>
+      )}
+      <button onClick={() => onDelete(event.id)} title="Șterge">🗑️</button>
+    </div>
+  );
+
   if (isAnniversary) {
     return (
       <div className="event-card event-card--anniversary">
@@ -42,12 +51,7 @@ export default function EventCard({
             de {AUTHOR_LABELS[event.author] || event.author}
           </span>
         </div>
-        {canEdit && (
-          <div className="event-card__actions">
-            <button onClick={() => onEdit(event)} title="Editează">✏️</button>
-            <button onClick={() => onDelete(event.id)} title="Șterge">🗑️</button>
-          </div>
-        )}
+        {renderActions()}
       </div>
     );
   }
@@ -70,12 +74,7 @@ export default function EventCard({
         <span className="event-card__author">
           de {AUTHOR_LABELS[event.author] || event.author}
         </span>
-        {canEdit && (
-          <div className="event-card__actions">
-            <button onClick={() => onEdit(event)} title="Editează">✏️</button>
-            <button onClick={() => onDelete(event.id)} title="Șterge">🗑️</button>
-          </div>
-        )}
+        {renderActions()}
       </div>
     </div>
   );

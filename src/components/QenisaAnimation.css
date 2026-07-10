@@ -21,93 +21,21 @@
   height: 2.2rem;
 }
 
-.qenisa-anim__d,
-.qenisa-anim__q {
+.qenisa-anim__letter-slot {
   position: absolute;
   left: 0;
   top: 0;
   display: block;
   width: 100%;
   text-align: center;
-  will-change: transform, opacity;
-}
-
-.qenisa-anim__d {
-  transform: translate3d(0, 0, 0) rotate(0deg);
-  opacity: 1;
-  transition:
-    transform 0.8s cubic-bezier(0.55, 0.09, 0.68, 0.98),
-    opacity 0.12s ease-out;
-}
-
-.qenisa-anim__q {
-  transform: translate3d(0, 38px, 0) rotate(82deg);
-  opacity: 0;
-  transition:
-    transform 0.7s cubic-bezier(0.22, 1.15, 0.36, 1),
-    opacity 0.12s ease-in;
+  will-change: transform;
 }
 
 .qenisa-anim__letter {
   display: inline-block;
   width: 1.1ch;
   text-align: center;
-  transform: translate3d(0, 0, 0);
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Faze animație */
-.qenisa-anim--reset .qenisa-anim__d,
-.qenisa-anim--reset .qenisa-anim__q,
-.qenisa-anim--reset .qenisa-anim__letter {
-  transition: none !important;
-}
-
-.qenisa-anim--reset .qenisa-anim__d,
-.qenisa-anim--start .qenisa-anim__d {
-  transform: translate3d(0, 0, 0) rotate(0deg);
-  opacity: 1;
-}
-
-.qenisa-anim--reset .qenisa-anim__q,
-.qenisa-anim--start .qenisa-anim__q {
-  transform: translate3d(0, 38px, 0) rotate(82deg);
-  opacity: 0;
-}
-
-.qenisa-anim--fall .qenisa-anim__d {
-  transform: translate3d(0, 38px, 0) rotate(82deg);
-  opacity: 1;
-}
-
-.qenisa-anim--fall .qenisa-anim__letter {
-  transform: translate3d(0, 2px, 0);
-}
-
-.qenisa-anim--morph .qenisa-anim__d {
-  opacity: 0;
-}
-
-.qenisa-anim--morph .qenisa-anim__q {
-  transform: translate3d(0, 38px, 0) rotate(50deg);
-  opacity: 1;
-}
-
-.qenisa-anim--rise .qenisa-anim__q,
-.qenisa-anim--hold .qenisa-anim__q {
-  transform: translate3d(0, 0, 0) rotate(0deg);
-  opacity: 1;
-}
-
-.qenisa-anim--rise .qenisa-anim__d,
-.qenisa-anim--hold .qenisa-anim__d,
-.qenisa-anim--morph .qenisa-anim__d {
-  opacity: 0;
-}
-
-.qenisa-anim--rise .qenisa-anim__letter,
-.qenisa-anim--hold .qenisa-anim__letter {
-  transform: translate3d(0, 0, 0);
+  will-change: transform;
 }
 
 @media (max-width: 640px) {
@@ -117,19 +45,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .qenisa-anim__d,
-  .qenisa-anim__q,
-  .qenisa-anim__letter {
-    transition: none !important;
-  }
-
-  .qenisa-anim__d {
-    display: none;
-  }
-
-  .qenisa-anim__q {
-    opacity: 1;
-    position: static;
-    transform: none;
+  .qenisa-anim__letter-slot {
+    transform: none !important;
   }
 }

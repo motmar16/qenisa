@@ -49,7 +49,14 @@ function FlyToSelected({ places, selectedPlaceId }) {
   return null;
 }
 
-export default function TravelMap({ places, selectedPlaceId, onMapClick, onMarkerClick }) {
+export default function TravelMap({
+  places,
+  selectedPlaceId,
+  onMapClick,
+  onMarkerClick,
+  onEdit,
+  onDelete,
+}) {
   const defaultCenter = [45.9432, 24.9668];
   const defaultZoom = places.length > 0 ? 6 : 5;
 
@@ -84,6 +91,16 @@ export default function TravelMap({ places, selectedPlaceId, onMapClick, onMarke
               {place.visit_date && (
                 <time>{new Date(place.visit_date + 'T00:00:00').toLocaleDateString('ro-RO')}</time>
               )}
+              <div className="map-popup__actions">
+                <button type="button" onClick={() => onEdit(place)}>✏️ Editează</button>
+                <button
+                  type="button"
+                  className="map-popup__delete"
+                  onClick={() => onDelete(place.id)}
+                >
+                  🗑️ Șterge
+                </button>
+              </div>
             </div>
           </Popup>
         </Marker>
