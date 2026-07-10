@@ -12,7 +12,6 @@
   color: var(--rose-600);
   letter-spacing: 0.02em;
   height: 2.2rem;
-  overflow: visible;
 }
 
 .qenisa-anim__slot {
@@ -20,7 +19,6 @@
   display: inline-block;
   width: 1.1ch;
   height: 2.2rem;
-  overflow: visible;
 }
 
 .qenisa-anim__d,
@@ -32,108 +30,84 @@
   width: 100%;
   text-align: center;
   will-change: transform, opacity;
-  backface-visibility: hidden;
 }
 
 .qenisa-anim__d {
-  animation: d-fall 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+  opacity: 1;
+  transition:
+    transform 0.8s cubic-bezier(0.55, 0.09, 0.68, 0.98),
+    opacity 0.12s ease-out;
 }
 
 .qenisa-anim__q {
+  transform: translate3d(0, 38px, 0) rotate(82deg);
   opacity: 0;
-  animation: q-rise 20s cubic-bezier(0.34, 1.2, 0.64, 1) infinite;
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1.15, 0.36, 1),
+    opacity 0.12s ease-in;
 }
 
 .qenisa-anim__letter {
   display: inline-block;
   width: 1.1ch;
   text-align: center;
-  will-change: transform;
-  backface-visibility: hidden;
-  animation: letter-weight 20s ease-out infinite;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.qenisa-anim__e { animation-delay: 0.03s; }
-.qenisa-anim__n { animation-delay: 0.06s; }
-.qenisa-anim__i { animation-delay: 0.09s; }
-.qenisa-anim__s { animation-delay: 0.12s; }
-.qenisa-anim__a { animation-delay: 0.15s; }
-
-/* 20s total: ~2s animație, ~17s pauză pe qenisa, crossfade lin la reset */
-@keyframes d-fall {
-  0%, 1% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-    opacity: 1;
-  }
-  2% {
-    transform: translate3d(0, 2px, 0) rotate(4deg);
-    opacity: 1;
-  }
-  4% {
-    transform: translate3d(0, 20px, 0) rotate(45deg);
-    opacity: 1;
-  }
-  6% {
-    transform: translate3d(0, 34px, 0) rotate(78deg);
-    opacity: 0.7;
-  }
-  8% {
-    transform: translate3d(0, 38px, 0) rotate(88deg);
-    opacity: 0;
-  }
-  8.01%, 95% {
-    transform: translate3d(0, 38px, 0) rotate(88deg);
-    opacity: 0;
-  }
-  97%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg);
-    opacity: 1;
-  }
+/* Faze animație */
+.qenisa-anim--reset .qenisa-anim__d,
+.qenisa-anim--reset .qenisa-anim__q,
+.qenisa-anim--reset .qenisa-anim__letter {
+  transition: none !important;
 }
 
-@keyframes q-rise {
-  0%, 7% {
-    transform: translate3d(0, 38px, 0) rotate(88deg) scale(0.9);
-    opacity: 0;
-  }
-  8% {
-    transform: translate3d(0, 38px, 0) rotate(60deg) scale(1);
-    opacity: 1;
-  }
-  9.5% {
-    transform: translate3d(0, 16px, 0) rotate(12deg) scale(1.03);
-    opacity: 1;
-  }
-  11% {
-    transform: translate3d(0, -2px, 0) rotate(-2deg) scale(1);
-    opacity: 1;
-  }
-  12%, 95% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-    opacity: 1;
-  }
-  97%, 100% {
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-    opacity: 0;
-  }
+.qenisa-anim--reset .qenisa-anim__d,
+.qenisa-anim--start .qenisa-anim__d {
+  transform: translate3d(0, 0, 0) rotate(0deg);
+  opacity: 1;
 }
 
-@keyframes letter-weight {
-  0%, 1.5% {
-    transform: translate3d(0, 0, 0);
-  }
-  2.5% {
-    transform: translate3d(0, -2px, 0);
-  }
-  3.5% {
-    transform: translate3d(0, 1px, 0);
-  }
-  4.5% {
-    transform: translate3d(0, -1px, 0);
-  }
-  6%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
+.qenisa-anim--reset .qenisa-anim__q,
+.qenisa-anim--start .qenisa-anim__q {
+  transform: translate3d(0, 38px, 0) rotate(82deg);
+  opacity: 0;
+}
+
+.qenisa-anim--fall .qenisa-anim__d {
+  transform: translate3d(0, 38px, 0) rotate(82deg);
+  opacity: 1;
+}
+
+.qenisa-anim--fall .qenisa-anim__letter {
+  transform: translate3d(0, 2px, 0);
+}
+
+.qenisa-anim--morph .qenisa-anim__d {
+  opacity: 0;
+}
+
+.qenisa-anim--morph .qenisa-anim__q {
+  transform: translate3d(0, 38px, 0) rotate(50deg);
+  opacity: 1;
+}
+
+.qenisa-anim--rise .qenisa-anim__q,
+.qenisa-anim--hold .qenisa-anim__q {
+  transform: translate3d(0, 0, 0) rotate(0deg);
+  opacity: 1;
+}
+
+.qenisa-anim--rise .qenisa-anim__d,
+.qenisa-anim--hold .qenisa-anim__d,
+.qenisa-anim--morph .qenisa-anim__d {
+  opacity: 0;
+}
+
+.qenisa-anim--rise .qenisa-anim__letter,
+.qenisa-anim--hold .qenisa-anim__letter {
+  transform: translate3d(0, 0, 0);
 }
 
 @media (max-width: 640px) {
@@ -146,7 +120,7 @@
   .qenisa-anim__d,
   .qenisa-anim__q,
   .qenisa-anim__letter {
-    animation: none;
+    transition: none !important;
   }
 
   .qenisa-anim__d {
@@ -156,5 +130,6 @@
   .qenisa-anim__q {
     opacity: 1;
     position: static;
+    transform: none;
   }
 }

@@ -2,6 +2,15 @@ import './EventCard.css';
 
 const AUTHOR_LABELS = { marius: 'Marius', deni: 'Deni' };
 
+function EventPhoto({ src, title }) {
+  if (!src) return null;
+  return (
+    <div className="event-card__photo">
+      <img src={src} alt={title} loading="lazy" />
+    </div>
+  );
+}
+
 export default function EventCard({
   event,
   formattedDate,
@@ -17,6 +26,7 @@ export default function EventCard({
   if (isAnniversary) {
     return (
       <div className="event-card event-card--anniversary">
+        <EventPhoto src={event.photo_url} title={event.title} />
         <div className="event-card__emoji">{event.emoji}</div>
         <div className="event-card__body">
           <span className="event-card__badge">Aniversare</span>
@@ -48,6 +58,7 @@ export default function EventCard({
         <span>{event.emoji}</span>
       </div>
       <div className="event-card__content">
+        <EventPhoto src={event.photo_url} title={event.title} />
         <h3 className="event-card__title">{event.title}</h3>
         {event.description && (
           <p className="event-card__desc">{event.description}</p>

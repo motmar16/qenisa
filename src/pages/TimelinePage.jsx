@@ -35,7 +35,7 @@ export default function TimelinePage({ author }) {
   const handleAddEvent = async (eventData) => {
     try {
       if (editingEvent) {
-        await updateEvent(editingEvent.id, { ...eventData, author });
+        await updateEvent(editingEvent.id, { ...eventData, author }, editingEvent.photo_path);
       } else {
         await createEvent({ ...eventData, author });
       }

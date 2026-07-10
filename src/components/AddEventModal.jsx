@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import './AddEventModal.css';
 
 const EMOJI_OPTIONS = ['💕', '✨', '🎉', '😂', '🌍', '🍳', '💝', '🌸', '💖', '🎂', '📸', '☀️', '🌙', '🎵', '💫'];
@@ -11,17 +11,49 @@ export default function AddEventModal({ onClose, onSubmit, editingEvent, author 
     type: editingEvent?.type || 'event',
     emoji: editingEvent?.emoji || '💕',
   });
+  const [photoFile, setPhotoFile] = useState(null);
+  const [photoPreview, setPhotoPreview] = useState(editingEvent?.photo_url || null);
+  const [removePhoto, setRemovePhoto] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const fileRef = useRef(null);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
+  };
+
+  const handlePhotoChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (photoPreview?.startsWith('blob:')) {
+      URL.revokeObjectURL(photoPreview);
+    }
+
+    setPhotoFile(file);
+    setPhotoPreview(URL.createObjectURL(file));
+    setRemovePhoto(false);
+  };
+
+  const handleRemovePhoto = () => {
+    if (photoPreview?.startsWith('blob:')) {
+      URL.revokeObjectURL(photoPreview);
+    }
+
+    setPhotoFile(null);
+    setPhotoPreview(null);
+    setRemovePhoto(Boolean(editingEvent?.photo_path));
+    if (fileRef.current) fileRef.current.value = '';
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.title.trim()) return;
     setSubmitting(true);
-    await onSubmit(form);
+    await onSubmit({
+      ...form,
+      photoFile,
+      removePhoto,
+    });
     setSubmitting(false);
   };
 
@@ -94,6 +126,28 @@ export default function AddEventModal({ onClose, onSubmit, editingEvent, author 
               onChange={handleChange}
               required
             />
+          </div>
+
+          <div className="form-group">
+            <label>Fotografie</label>
+            {photoPreview ? (
+              <div className="form-photo-preview">
+                <img src={photoPreview} alt="Previzualizare" />
+                <button type="button" className="form-photo-remove" onClick={handleRemovePhoto}>
+                  Șterge poza
+                </button>
+              </div>
+            ) : (
+              <label className="form-photo-upload">
+                📷 Adaugă o fotografie
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhotoChange}
+                />
+              </label>
+            )}
           </div>
 
           <div className="form-group">

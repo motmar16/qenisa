@@ -83,6 +83,19 @@
   flex: 1;
 }
 
+.event-card__photo {
+  margin-bottom: 0.75rem;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.event-card__photo img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
 .event-card__title {
   font-family: 'Playfair Display', serif;
   font-size: 1.15rem;

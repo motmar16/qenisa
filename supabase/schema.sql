@@ -10,6 +10,7 @@ create table if not exists events (
   type text not null default 'event',
   author text not null,
   emoji text default '💕',
+  photo_path text,
   created_at timestamptz default now()
 );
 
